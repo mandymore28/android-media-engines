@@ -1,0 +1,60 @@
+# Android media engines (LGPL)
+
+Prebuilt native media libraries for Android, built in **LGPL** configuration so an
+application can link them **dynamically** and stay closed-source, as the LGPL allows.
+No GPL components are included.
+
+## Engines
+
+| Engine | Library | License | Build note |
+|---|---|---|---|
+| mpv | `libmpv.so` | LGPL | built with `-Dgpl=false` |
+| FFmpeg | `libav*.so`, `libsw*.so` | LGPL (v2.1+/v3) | configured without `--enable-gpl` |
+| libVLC | `libvlc.so`, `libvlcjni.so` | LGPL 2.1 | VideoLAN prebuilt |
+
+The shared C++ runtime (`libc++_shared.so`, from the Android NDK) is required by the
+libraries above.
+
+## ABIs
+
+Binaries are separated by ABI so they never conflict. Each `.so` is compiled for one
+ABI and lives in that ABI's folder. Use only the set that matches the device or the
+APK's ABI split; never mix `.so` from different ABIs.
+
+- `arm64-v8a` — 64-bit ARM (most phones and tablets)
+- `armeabi-v7a` — 32-bit ARM (older devices)
+
+## Layout
+
+```
+mpv/<abi>/libmpv.so
+ffmpeg/<abi>/libavcodec.so libavformat.so libavutil.so libavfilter.so libavdevice.so libswscale.so libswresample.so
+libvlc/<abi>/libvlc.so libvlcjni.so
+common/<abi>/libc++_shared.so
+```
+
+`<abi>` is `arm64-v8a` or `armeabi-v7a`.
+
+## Minimum Android
+
+- mpv (`libmpv.so`): **Android 8.0 (API 26)** or newer.
+- FFmpeg: API 23+ (built against API 23).
+- libVLC: per VideoLAN (API 17+).
+
+For the full set, target **Android 8.0+**.
+
+## Using them
+
+Load the libraries at runtime with `System.loadLibrary` / `System.load` (dynamic
+linking). Keeping them as separate, replaceable `.so` files is what satisfies the
+LGPL when the calling application is closed-source.
+
+## Licenses
+
+Full texts are in `LICENSES/`. LGPLv3 incorporates GPLv3 by reference, so the GPLv3
+text is included for that reason only — none of these binaries are under the GPL.
+
+## Source and reproducing the build
+
+See `SOURCES.md` for the exact upstream versions, URLs and build flags, and the
+build scripts under `buildscripts/`.
