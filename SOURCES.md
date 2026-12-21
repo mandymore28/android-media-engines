@@ -28,7 +28,7 @@ The patched `ffmpeg.sh` and `mpv.sh`, plus `depinfo.sh` and `download-deps.sh`, 
 | libxml2 | 2.15.4 | https://gitlab.gnome.org/GNOME/libxml2 | MIT |
 | mbedtls | 3.6.8 | https://github.com/Mbed-TLS/mbedtls | Apache 2.0 |
 | libVLC | 3.7.8 | org.videolan.android:libvlc-all (VideoLAN) | LGPL 2.1 |
-| C++ runtime | NDK r30 | Android NDK | NDK license |
+| C++ runtime (`libc++_shared.so`) | newer of the two | Android NDK, bundled with mpv/libVLC | NDK license |
 
 libplacebo, dav1d, libass, freetype, fontconfig, fribidi, harfbuzz, libunibreak,
 libxml2 and mbedtls are linked **statically** into `libmpv.so` / the FFmpeg libraries;
