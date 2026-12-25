@@ -35,6 +35,11 @@ common/<abi>/libc++_shared.so
 
 `<abi>` is `arm64-v8a` or `armeabi-v7a`.
 
+## Other content
+
+`prisma/` holds encrypted themes for the Prisma IPTV Player app. They are not media
+engines and are not covered by the LGPL; see `prisma/REGISTRO.md`.
+
 ## Minimum Android
 
 - mpv (`libmpv.so`): **Android 8.0 (API 26)** or newer.
