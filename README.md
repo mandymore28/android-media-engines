@@ -31,9 +31,27 @@ mpv/<abi>/libmpv.so
 ffmpeg/<abi>/libavcodec.so libavformat.so libavutil.so libavfilter.so libavdevice.so libswscale.so libswresample.so
 libvlc/<abi>/libvlc.so libvlcjni.so
 common/<abi>/libc++_shared.so
+aar/libmpv-lgpl.aar
 ```
 
 `<abi>` is `arm64-v8a` or `armeabi-v7a`.
+
+## mpv as an Android library (`aar/`)
+
+`aar/libmpv-lgpl.aar` packages mpv for Gradle projects: the Kotlin binding
+`dev.jdtech.mpv.MPVLib` (`classes.jar`), its JNI glue `libplayer.so`, and the LGPL
+`libmpv.so` and FFmpeg libraries, for **arm64-v8a** and **armeabi-v7a** only.
+minSdk 26 (Android 8.0).
+
+- The `libmpv.so` and FFmpeg `.so` inside it are byte-identical to `mpv/<abi>/` and
+  `ffmpeg/<abi>/`. Use either the `.aar` or the loose `.so`, not both.
+- It bundles its own `libc++_shared.so`, which differs from `common/<abi>/`. If your app
+  also ships libVLC, add `pickFirsts += "lib/*/libc++_shared.so"` and put the copy from
+  `common/<abi>/` in `src/main/jniLibs/<abi>/`.
+- Use: copy it to `app/libs/`, add `flatDir { dirs("app/libs") }` to the repositories in
+  `settings.gradle.kts`, and depend on it with
+  `implementation(group = "", name = "libmpv-lgpl", ext = "aar")`.
+- SHA-256: `676e51c88d5eae0b1b8d8c3123818a02fc3bdc2bb5d9ea6a0a4821c5b8475bd3`
 
 ## Other content
 

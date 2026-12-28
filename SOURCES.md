@@ -28,6 +28,7 @@ The patched `ffmpeg.sh` and `mpv.sh`, plus `depinfo.sh` and `download-deps.sh`, 
 | libxml2 | 2.15.4 | https://gitlab.gnome.org/GNOME/libxml2 | MIT |
 | mbedtls | 3.6.8 | https://github.com/Mbed-TLS/mbedtls | Apache 2.0 |
 | libVLC | 3.7.8 | org.videolan.android:libvlc-all (VideoLAN) | LGPL 2.1 |
+| mpv Kotlin binding (`dev.jdtech.mpv`, `libplayer.so`) | upstream commit not recorded | https://github.com/jarnedemeulemeester/libmpv-android | MIT (`LICENSES/libmpv-android-MIT.txt`) |
 | C++ runtime (`libc++_shared.so`) | newer of the two | Android NDK, bundled with mpv/libVLC | NDK license |
 
 libplacebo, dav1d, libass, freetype, fontconfig, fribidi, harfbuzz, libunibreak,
@@ -40,3 +41,9 @@ shared `.so` that `libmpv.so` depends on.
 1. Clone the mpv-android buildscripts and the component sources at the versions above.
 2. Apply the `buildscripts/` files here (LGPL flags).
 3. Build with NDK r30 for `arm64` and `armv7l`, then strip the resulting `.so`.
+
+## `aar/libmpv-lgpl.aar`
+
+Built from the libmpv-android Gradle project with the LGPL `libmpv.so` and FFmpeg
+libraries above. Only the `arm64-v8a` and `armeabi-v7a` folders are shipped; the x86 and
+x86_64 builds were left out because they were not built in LGPL configuration.
