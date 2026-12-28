@@ -58,6 +58,10 @@ minSdk 26 (Android 8.0).
 `prisma/` holds encrypted themes for the Prisma IPTV Player app. They are not media
 engines and are not covered by the LGPL; see `prisma/REGISTRO.md`.
 
+`sonido/sundee-orquesta/` holds Sundee Orquesta, an SF3 orchestral sound bank for the MIDI
+player, built from VSCO 2 Community Edition and released as **CC0 1.0**. It is split in three
+parts because of GitHub's file size limit; see `sonido/sundee-orquesta/REGISTRO.md`.
+
 ## Minimum Android
 
 - mpv (`libmpv.so`): **Android 8.0 (API 26)** or newer.
